@@ -1,5 +1,6 @@
 from rich import print
 from rich.panel import Panel
+from rich.align import Align
 import random
 
 
@@ -49,15 +50,15 @@ def selectnum(txt, minimo=0, maximo=1) -> int:
         try:
             resp = int(input(txt))
             while not minimo <= resp <= maximo:
-                print('Opção inválida, tente novamente!')
+                print('[bold red]Opção inválida, tente novamente![/]')
                 resp = int(input(txt))
             break
         except ValueError:
-                print('Opção inválida, tente novamente!')
+                print('[bold red]Opção inválida, tente novamente![/]')
     return resp
 
 
-print(Panel('', border_style="bright_blue", title="[bold bright_green]GERADOR DE SENHAS[/]"))
+print("[bold bright_blue]────────────────────────── [bold bright_green]GERADOR DE SENHAS[/] ──────────────────────────[/]")
 tam = selectnum('Tamanho da senha: [entre 6 e 50] ', 6, 50)
 opcli = selectnum('Incluir letras minúsculas? [0 = não / 1 = sim] ')
 opcla = selectnum('Incluir letras maiúsculas? [0 = não / 1 = sim] ')
@@ -66,9 +67,9 @@ opce = selectnum('Incluir caracteres especiais? [0 = não / 1 = sim] ')
 
 while True:
     if opcli == 0 and opcla == 0 and opcn == 0 and opce == 0:
-        print('Não é possível gerar essa senha')
+        print('[bold red]Não é possível gerar essa senha[/]')
     else:
-        print(f'A senha gerada foi: {gerar(tam, opcli, opcla, opcn, opce)}')
+        print(Panel(Align.center(f'[bright_green]{gerar(tam, opcli, opcla, opcn, opce)}[/]'), title='[bright_yellow]Senha Gerada[/]', width=70, border_style='bright_blue'))
 
     rep = selectnum('Quer gerar outra senha? [0 = não / 1 = sim] ')
     if rep == 0:
@@ -102,4 +103,5 @@ Sua opção: ''', 1, 6)
             if c == 0:
                 break
 
-print('Programa encerrado!')
+print('[bold bright_blue]─[/]' * 70)
+print('[bold bright_red]Programa encerrado![/]')

@@ -17,12 +17,14 @@ O programa permite configurar o tamanho da senha, selecionar os tipos de caracte
 - **Verificação de caracteres:** garante a presença de pelo menos um caractere de cada categoria selecionada.
 - **Geração contínua:** possibilidade de criar várias senhas durante a mesma execução.
 - **Alteração de preferências:** permite modificar individualmente as configurações antes de gerar uma nova senha.
+- **Personalização da saída de dados no terminal:** permite a personalização da interface e apresentação das informações no terminal.
 
 ## Tecnologias utilizadas
 
 - **Python 3**
 - **Módulo random** — geração de caracteres aleatórios.
 - **Terminal** — interface de interação com o usuário.
+- **Rich** — personalização da interface e apresentação das informações no terminal.
 
 ## Como executar
 
@@ -45,7 +47,13 @@ O programa permite configurar o tamanho da senha, selecionar os tipos de caracte
    cd gerador-de-senha
    ```
 
-3. Execute o programa:
+3. Instale a biblioteca Rich:
+
+   ```bash
+   pip install rich
+   ```
+
+4. Execute o programa:
 
    ```bash
    python gerador.py
@@ -57,21 +65,24 @@ O programa permite configurar o tamanho da senha, selecionar os tipos de caracte
    python3 gerador.py
    ```
 
-## Exemplo de utilização
+### Exemplo de utilização
 
-Ao executar o programa, o usuário poderá configurar as características da senha:
+Ao executar o programa, o usuário poderá configurar as características da senha e visualizar o resultado em um painel personalizado no terminal.
 
 ```text
-======================
-  Gerador de Senhas
-======================
+────────────────────────── GERADOR DE SENHAS ──────────────────────────
+
 Tamanho da senha: [entre 6 e 50] 12
 Incluir letras minúsculas? [0 = não / 1 = sim] 1
 Incluir letras maiúsculas? [0 = não / 1 = sim] 1
 Incluir números? [0 = não / 1 = sim] 1
 Incluir caracteres especiais? [0 = não / 1 = sim] 1
 
-A senha gerada foi: a8@K2#m9P$x1
+╭────────────── Senha Gerada ──────────────╮
+│                                          │
+│              a8@K2#m9P$x1                │
+│                                          │
+╰──────────────────────────────────────────╯
 
 Quer gerar outra senha? [0 = não / 1 = sim] 1
 Quer mudar alguma preferência? [0 = não / 1 = sim] 0
@@ -92,6 +103,7 @@ Durante o desenvolvimento, foram aplicados conceitos importantes de programaçã
 - Utilização de módulos e funções da biblioteca padrão.
 - Validação e verificação de dados fornecidos pelo usuário.
 - Reutilização de código e refatoração por meio de funções.
+- Personalização da saída de dados no terminal.
 
 ## Objetivo de aprendizado
 

@@ -1,7 +1,9 @@
+from rich import print
+from rich.panel import Panel
 import random
 
 
-def gerar(tamanho, letrasmi, letrasma, numeros, especiais):
+def gerar(tamanho, letrasmi, letrasma, numeros, especiais) -> str:
     alfami = 'abcdefghijklmnopqrstuvwxyz'
     alfama = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
     num = '1234567890'
@@ -42,7 +44,7 @@ def gerar(tamanho, letrasmi, letrasma, numeros, especiais):
     return senha
 
 
-def selectnum(txt, minimo=0, maximo=1):
+def selectnum(txt, minimo=0, maximo=1) -> int:
     while True:
         try:
             resp = int(input(txt))
@@ -55,9 +57,7 @@ def selectnum(txt, minimo=0, maximo=1):
     return resp
 
 
-print('======================')
-print('Gerador de Senhas'.center(22))
-print('======================')
+print(Panel('', border_style="bright_blue", title="[bold bright_green]GERADOR DE SENHAS[/]"))
 tam = selectnum('Tamanho da senha: [entre 6 e 50] ', 6, 50)
 opcli = selectnum('Incluir letras minúsculas? [0 = não / 1 = sim] ')
 opcla = selectnum('Incluir letras maiúsculas? [0 = não / 1 = sim] ')

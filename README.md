@@ -6,7 +6,9 @@ Um gerador de senhas aleatórias desenvolvido em **Python**, com opções de per
 
 Este projeto foi desenvolvido com o objetivo de praticar conceitos fundamentais da linguagem Python por meio de uma aplicação interativa executada no terminal.
 
-O programa permite configurar o tamanho da senha, selecionar os tipos de caracteres utilizados e gerar novas senhas sem precisar reiniciar a aplicação. Também oferece a possibilidade de alterar as preferências durante a execução.
+O programa permite configurar o tamanho da senha, selecionar os tipos de caracteres utilizados e gerar novas senhas sem precisar reiniciar a aplicação. Além disso, oferece um sistema de gerenciamento de preferências, permitindo modificar individualmente as configurações durante a execução, como o comprimento da senha e as categorias de caracteres incluídas.
+
+A interface utiliza a biblioteca Rich para apresentar as informações de maneira mais organizada e visualmente agradável, proporcionando uma experiência de interação mais intuitiva.
 
 ## Funcionalidades
 
@@ -17,7 +19,8 @@ O programa permite configurar o tamanho da senha, selecionar os tipos de caracte
 - **Verificação de caracteres:** garante a presença de pelo menos um caractere de cada categoria selecionada.
 - **Geração contínua:** possibilidade de criar várias senhas durante a mesma execução.
 - **Alteração de preferências:** permite modificar individualmente as configurações antes de gerar uma nova senha.
-- **Personalização da saída de dados no terminal:** permite a personalização da interface e apresentação das informações no terminal.
+- **Gerenciamento de configurações:** menu interativo para selecionar qual preferência será modificada, com opção para cancelar as alterações.
+- **Interface personalizada:** utilização da biblioteca Rich para apresentar mensagens coloridas e senhas em painéis organizados no terminal.
 
 ## Tecnologias utilizadas
 
@@ -56,18 +59,20 @@ O programa permite configurar o tamanho da senha, selecionar os tipos de caracte
 4. Execute o programa:
 
    ```bash
-   python gerador.py
+   python __main__.py
    ```
 
    Caso necessário, utilize:
 
    ```bash
-   python3 gerador.py
+   python3 __main__.py
    ```
 
 ### Exemplo de utilização
 
 Ao executar o programa, o usuário poderá configurar as características da senha e visualizar o resultado em um painel personalizado no terminal.
+
+Após a geração, será possível solicitar outra senha, manter as configurações atuais ou acessar um menu para modificar individualmente as preferências.
 
 ```text
 ────────────────────────── GERADOR DE SENHAS ──────────────────────────
@@ -85,10 +90,23 @@ Incluir caracteres especiais? [0 = não / 1 = sim] 1
 ╰──────────────────────────────────────────╯
 
 Quer gerar outra senha? [0 = não / 1 = sim] 1
-Quer mudar alguma preferência? [0 = não / 1 = sim] 0
+Quer mudar alguma preferência? [0 = não / 1 = sim] 1
+
+Qual preferência quer mudar?
+[ 1 ] Tamanho
+[ 2 ] Incluir Letras Minúsculas
+[ 3 ] Incluir Letras Maiúsculas
+[ 4 ] Incluir Números
+[ 5 ] Incluir Caracteres especiais
+[ 6 ] Cancelar Mudança
+
+Sua opção: 1
+Tamanho da senha: [entre 6 e 50] 16
+
+Quer alterar mais alguma preferência? [0 = não / 1 = sim] 0
 ```
 
-*Exemplo ilustrativo de execução.*
+*Exemplo ilustrativo de execução. Os valores e as senhas podem variar a cada utilização.*
 
 ## Conceitos praticados
 
@@ -101,9 +119,13 @@ Durante o desenvolvimento, foram aplicados conceitos importantes de programaçã
 - Estruturas de repetição (`while` e `for`).
 - Tratamento de exceções com `try` e `except`.
 - Utilização de módulos e funções da biblioteca padrão.
+- Importação e organização de funções em diferentes arquivos.
 - Validação e verificação de dados fornecidos pelo usuário.
-- Reutilização de código e refatoração por meio de funções.
-- Personalização da saída de dados no terminal.
+- Utilização de operadores lógicos (`and`).
+- Expressões geradoras e funções de verificação (`any`).
+- Reutilização de código e modularização por meio de funções.
+- Personalização da saída de dados no terminal com a biblioteca Rich.
+- Construção de menus interativos e gerenciamento de preferências.
 
 ## Objetivo de aprendizado
 
